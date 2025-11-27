@@ -1,9 +1,11 @@
 import { app } from "./app.js";
+import { connectToMongoDB } from "./config/mongo.js";
 import type { HttpError } from "./types/express.type.js";
 
 const port = process.env.PORT || 3000;
 (async () => {
   try {
+    await connectToMongoDB();
     app.listen(port, () => {
       console.log(`Server running on port ${port} ✅`);
     });

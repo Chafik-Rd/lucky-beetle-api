@@ -6,6 +6,7 @@ import cookieParser from "cookie-parser";
 import { centralizedError } from "./middleware/centralizedError.js";
 import type { HttpError } from "./types/express.type.js";
 import apiRoutes from "./api/router/router.js";
+import { clerkMiddleware } from '@clerk/express'
 
 // Load environment variables from .env file
 dotenv.config();
@@ -31,6 +32,9 @@ app.use(cors(corsOption));
 // Middleware to parse JSON bodies and cookies
 app.use(express.json());
 app.use(cookieParser());
+
+// Middleware clerk
+app.use(clerkMiddleware())
 
 // API routes
 app.use("/api", apiRoutes);
